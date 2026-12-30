@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wobbegong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      /* deep reef water */
+      background: radial-gradient(circle at 50% 30%, #0f6e78, #06283d 55%, #020c1b);
+    }
+    h1 {
+      margin: 0;
+      font: 400 clamp(2.5rem, 13vw, 10rem)/1.4 "Shrikhand", cursive;
+      white-space: nowrap;
+    }
+    span {
+      display: inline-block;
+      color: transparent;
+      /* sand, coral, kelp, lagoon */
+      background: linear-gradient(160deg, #ffe29a, #ff8a5b, #e8457c, #7ee8c7);
+      background-size: 100% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .35));
+      animation: swim 3s ease-in-out infinite, shimmer 6s ease-in-out infinite;
+      animation-delay: calc(var(--i) * -.25s);
+    }
+    @keyframes swim {
+      0%, 100% { transform: translateY(-.08em) rotate(-3deg); }
+      50%      { transform: translateY(.08em) rotate(3deg); }
+    }
+    @keyframes shimmer {
+      0%, 100% { background-position: 0 0; }
+      50%      { background-position: 0 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      span { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1 aria-label="wobbegong">
+    <span style="--i:0">w</span><span style="--i:1">o</span><span style="--i:2">b</span><span style="--i:3">b</span><span style="--i:4">e</span><span style="--i:5">g</span><span style="--i:6">o</span><span style="--i:7">n</span><span style="--i:8">g</span>
+  </h1>
+</body>
+</html>
